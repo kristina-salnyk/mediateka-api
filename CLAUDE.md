@@ -5,6 +5,7 @@ REST API for personal media lists. Setup, demo user and curl examples are in `RE
 ## Docs
 
 - `PRD.md`: product scope, business rules and open product questions. Read it before you add or change an endpoint, a validation rule, or the behaviour of statuses, ratings, completion dates, deletion or the list. If the task depends on an open question there, ask the user first.
+- `ROADMAP.md`: read it when you choose, start or finish a task.
 
 ## Reuse before writing new code
 
