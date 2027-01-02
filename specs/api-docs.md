@@ -54,7 +54,7 @@ The feature is ready when:
 ## Edge cases
 
 - **Another user's item:** the description says that the `404` is the same as for an item that does not exist.
-- **Unknown list parameter:** the description says that `GET /media?type=book` returns all types.
+- **Unknown list parameter:** the description says that `GET /media?types=book` returns all types.
 - **Deletion from the page:** `DELETE /media/{id}` is a real request. It permanently deletes the item from the list of the logged-in user.
 - **Difference in details:** the tests do not detect a changed limit, response field or status code. The rule in `CLAUDE.md` covers these.
 

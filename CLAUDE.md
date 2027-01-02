@@ -44,7 +44,7 @@ Run all of these after a change:
 - Scope every media query by `userId`. Another user's item must look missing: 404, not 403.
 - SQLite does not enforce the enums, the rating range or the title length. Only the Zod schemas and `applyCompletionRule` do, so a direct Prisma write can store invalid data.
 - For an error on a specific field, throw a `ZodError` with a `path`, as `applyCompletionRule` does. `createError(400, ...)` is always reported under `errors.body`.
-- Request bodies reject unknown keys, but the list query ignores them: `GET /media?type=book` returns all types with status 200.
+- Request bodies reject unknown keys, but the list query ignores them: `GET /media?types=book` returns all types with status 200.
 - `validate` parses the body before the params, so an invalid body gives 400 even when the item does not exist.
 - Node runs the `.ts` files directly, without a build. Use the `.ts` extension in relative imports and only erasable syntax (no `enum`, no parameter properties).
 - `generated/prisma` is generated and not in Git. Change `prisma/schema.prisma`, not the generated files.
