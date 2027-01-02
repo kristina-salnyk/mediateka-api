@@ -172,7 +172,9 @@ paths:
       operationId: listMedia
       summary: List items
       description: |
-        Returns the user's items page by page, newest first. A page after the last one has an empty `items`.
+        Returns the user's items page by page. Without `sort`, the most recently added items come first. A page after the last one has an empty `items`.
+
+        The status filter applies first, then the whole result is sorted, then it is split into pages.
 
         Unknown query parameters are ignored: `GET /media?type=book` returns all types.
       parameters:
@@ -181,6 +183,15 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: |
+            Sort by rating: `rating_desc` from 5 to 1, `rating_asc` from 1 to 5. In both directions, items without a rating come last, and items with the same rating are newest first.
+
+            Leave `sort` out to get the newest items first. An empty value or more than one `sort` returns `400`.
+          schema:
+            type: string
+            enum: [rating_desc, rating_asc]
         - name: page
           in: query
           schema:
@@ -222,11 +233,21 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ValidationError"
-              example:
-                message: "perPage: Too small: expected number to be >=1"
-                errors:
-                  perPage:
-                    - "Too small: expected number to be >=1"
+              examples:
+                invalidPerPage:
+                  summary: The page size is too small
+                  value:
+                    message: "perPage: Too small: expected number to be >=1"
+                    errors:
+                      perPage:
+                        - "Too small: expected number to be >=1"
+                invalidSort:
+                  summary: An invalid sort value
+                  value:
+                    message: 'sort: Invalid option: expected one of "rating_desc"|"rating_asc"'
+                    errors:
+                      sort:
+                        - 'Invalid option: expected one of "rating_desc"|"rating_asc"'
         "401":
           $ref: "#/components/responses/Unauthorized"
     post:
