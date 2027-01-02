@@ -60,7 +60,7 @@ The feature is ready when:
 
 ## Out of scope
 
-- Changes to existing endpoints, validation, error texts or the database schema, including fixes for inconveniences that the description reveals.
+- Changes to existing endpoints, validation, error texts or the database schema, including fixes for inconveniences that the description reveals. One exception: registration rejects passwords longer than 72 bytes, because bcrypt ignores the rest and login accepted a wrong password.
 - Sorting by rating and filtering by type. They are separate tasks in `ROADMAP.md`.
 - Answers to the open questions in `PRD.md`.
 - API versioning and descriptions of old versions.

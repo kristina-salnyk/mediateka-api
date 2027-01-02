@@ -45,7 +45,7 @@ List:
 Accounts:
 
 - One account per email. Letter case in the email does not matter.
-- A password has at least 8 characters.
+- A password has at least 8 characters and at most 72 bytes in UTF-8. The limit applies at registration.
 - Registration also logs the user in.
 - A session lasts 7 days from login and is not extended by use.
 - A user can have several sessions. Logout ends only the current one.
