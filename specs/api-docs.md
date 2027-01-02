@@ -15,6 +15,7 @@ The feature is ready when:
 - The Swagger UI page opens at `/docs` without login in every environment, including production.
 - The OpenAPI description is served at `/docs/openapi.yaml`, also without login in every environment. Its content matches `docs/openapi.yaml`.
 - The page links to the address of the description.
+- The demo page that comes with Swagger UI is not available: `/docs/index.html` redirects to `/docs/`, and `/docs/swagger-initializer.js` returns `404`.
 - `README.md` has a short section with the address of the page.
 
 ### Requests from the page

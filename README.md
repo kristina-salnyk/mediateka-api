@@ -85,6 +85,12 @@ curl.exe -b cookies.txt http://localhost:3000/auth/me
 curl.exe -b cookies.txt http://localhost:3000/media
 ```
 
+## API documentation
+
+Start the server and open `http://localhost:3000/docs`. The Swagger UI page describes every endpoint and can send requests to the server. To log in, run `POST /auth/login` on the page.
+
+The OpenAPI description is at `http://localhost:3000/docs/openapi.yaml`. You can import it into a tool such as Postman. The server address in it is relative (`/`), so you may need to set the address by hand in the tool, for example `http://localhost:3000`.
+
 ## Scripts
 
 | Script                 | What it does                                                   |

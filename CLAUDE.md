@@ -25,6 +25,10 @@ REST API for personal media lists. Setup, demo user and curl examples are in `RE
 - `src/auth/auth.schema.ts`: `registerSchema`, `loginSchema`. Email rules are in `emailSchema` (not exported).
 - Infer input types from the schemas with `z.infer`, as these files do.
 
+## API description
+
+When an endpoint changes, update `docs/openapi.yaml` in the same change. `npm test` compares only the list of endpoints, so check limits, fields, status codes and error examples yourself.
+
 ## Checks
 
 Run all of these after a change:
