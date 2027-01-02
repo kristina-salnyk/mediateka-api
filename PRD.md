@@ -10,7 +10,7 @@ This is a learning project. Users are created to test the product. Each user is 
 
 - **Account:** register, log in, log out, and get the current user.
 - **Media list:** add, view, edit and delete items.
-- **Browsing:** list items page by page and filter them by status.
+- **Browsing:** list items page by page, filter them by status and sort them by rating.
 - **Progress:** mark an item as planned, in progress or completed, and rate completed items.
 
 ## Business rules
@@ -19,6 +19,8 @@ This is a learning project. Users are created to test the product. Each user is 
 
 - Users do not see each other's items.
 - Only completed items have a rating.
+- The list shows the newest items first, unless the user asks to sort it by rating.
+- The user can sort the list by rating in both directions. Items without a rating always come last. Items with the same rating are ordered newest first.
 
 ### Current behaviour, taken from the code
 
@@ -38,7 +40,6 @@ Items:
 
 List:
 
-- Newest items come first. (open)
 - The only filter is by status. (open)
 - A page has 20 items by default and 100 at most.
 
@@ -55,7 +56,7 @@ Accounts:
 - When an item leaves `completed`, should its rating and completion date be lost permanently, or come back if it is completed again?
 - Can the user set or correct the completion date? If so, are future dates allowed?
 - Can the user remove a rating while the item stays completed?
-- Does the list need a filter by type, search by title, or a choice of sort order?
+- Does the list need a filter by type, search by title, or sorting by fields other than rating?
 - Are three statuses enough, or is another one needed, for example "dropped"? Should some status changes be forbidden?
 - Should deletion be permanent, or should the user be able to restore an item?
 - Can a user have several items with the same title and type?
